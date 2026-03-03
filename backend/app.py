@@ -5,6 +5,9 @@ from datetime import timedelta
 import os
 from dotenv import load_dotenv
 
+#blueprints
+from routes.auth import auth_bp
+
 load_dotenv()
 jwt = JWTManager()
 
@@ -20,7 +23,7 @@ def create_app():
     # JWT Configuration - Access Token
     app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'jwt-access-secret-change-in-production')
     app.config['JWT_TOKEN_LOCATION'] = ['cookies']
-    app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(minutes=15)
+    app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(minutes=120)
 
     # JWT Configuration - Refresh Token
     app.config['JWT_REFRESH_TOKEN_EXPIRES'] = timedelta(days=7)
@@ -69,6 +72,9 @@ def create_app():
     # Create tables
     with app.app_context():
         db.create_all()
+
+    #register blueprints
+    app.register_blueprint(auth_bp)
     return app
 
 if __name__ == '__main__':
