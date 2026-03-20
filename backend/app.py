@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 #blueprints
 from routes.auth import auth_bp
+from routes.profile import profile_bp
 
 load_dotenv()
 jwt = JWTManager()
@@ -75,6 +76,7 @@ def create_app():
 
     #register blueprints
     app.register_blueprint(auth_bp)
+    app.register_blueprint(profile_bp)
     return app
 
 if __name__ == '__main__':
